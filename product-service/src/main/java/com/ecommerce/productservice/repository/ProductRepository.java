@@ -8,4 +8,6 @@ import java.util.List;
 public interface ProductRepository extends MongoRepository<Product, String> {
 
   List<Product> findBySkuCodeIn(List<String> skuCodes);
+
+  List<Product> findByNameContainingIgnoreCase(String name);
 }

@@ -83,7 +83,7 @@ echo "== 7. Price comes from the catalog (feat/price-lookup)"
 create_sku VERIFY-D 10
 BODY=$(curl -s -X POST "$GW/api/orders" -H 'Content-Type: application/json'   -d '{"items":[{"skuCode":"VERIFY-D","price":0.01,"quantity":2}]}')
 ORDER_ID=$(echo "$BODY" | sed -E 's/^\{"id":"([^"]+)".*/\1/')
-check "client-sent price ignored (total = 2 x 10.00)" 20.0 "$(echo "$BODY" | sed -E 's/.*"total":([0-9.]+).*/\1/')"
+check "client-sent price ignored (total = 2 x 10.00)" 20.00 "$(echo "$BODY" | sed -E 's/.*"total":([0-9.]+).*/\1/')"
 check "unknown sku -> 404" 404 "$(order "$(item NO-SUCH-SKU 1)")"
 
 echo "== 8. Status transitions"
